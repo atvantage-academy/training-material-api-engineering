@@ -5,7 +5,7 @@
    eigenen Skripten). Abhängigkeitsfrei, kein Build, kein CDN.
 
    1) SCHLIESSEN: Der Knopf ✕ (`data-skr-stage-close`) führt zur Seite vor der
-      Bühne, samt Anker, Zustand und Sprache – siehe unten.
+      Bühne, samt Anker, Scrollstelle, Zustand und Sprache – siehe unten.
    2) VOLLBILD: der Knopf in den Werkzeugen (`data-skr-stage-full`).
    3) CLIENT-API: Die Bühne meldet `close()`, `closeTarget()` und `progress()` an
       (`skr.layouts.define`, skr.js) – jedes Layout, das von ihr erbt, hat sie über
@@ -26,20 +26,27 @@
   if (!/(^|\s)skriptorium\.stage(\s|$)/.test(document.body.getAttribute("data-skr-layouts") || "")) return;
 
   /* --- 1) Schließen ----------------------------------------------------------
-     ZUR SEITE VOR DER BÜHNE, nicht `history.back()`: Ein Wechsel auf der Bühne (eine
+     ZUR SEITE VOR DER BÜHNE, nicht einfach `history.back()`: Ein Wechsel auf der Bühne (eine
      Folie, ein Schritt) kann Verlaufseinträge anlegen, und zurück wäre dann nur der
      vorige Schritt. Die Seite davor ist die, von der aus die Bühne geöffnet wurde
      (`document.referrer`, derselbe Ursprung) – mit Fragment, Sprache, Fassungen und
-     Kennungen, wie sie client.js beim Verlassen ablegt (`skr-last-page`). Sie bleibt je
+     Kennungen, wie sie state-language.js beim Verlassen ablegt (`skr-last-page`). Sie bleibt je
      Seite der Bühne im `sessionStorage` (Schlüssel `skr-present-return`, gemeinsam für alle
      Bühnen), damit Neuladen und Wechsel auf der Bühne sie
      nicht verlieren. Kommt der Leser von einer anderen Seite der Bühne (etwa über den
      Sprachumschalter), gilt deren Seite davor – in der Sprache dieser Seite, wenn sie dort
      eine Fassung hat; Anker und Zustand übersetzt dann die Zielseite wie beim Sprachwechsel
      (`skr-lang-handover`). Ohne Seite davor: die Startseite der Unterlage in dieser
-     Sprache (`data-skr-stage-home` am <body>, auch ohne Knopf). Geöffnet wird vorwärts
-     (`location.assign`), als neuer Eintrag. Gemerkt wird auch ohne Knopf – `closeTarget()`
-     der Client-API kennt das Ziel dann trotzdem. */
+     Sprache (`data-skr-stage-home` am <body>, auch ohne Knopf). Gemerkt wird auch ohne Knopf –
+     `closeTarget()` der Client-API kennt das Ziel dann trotzdem.
+
+     ZURÜCK IM VERLAUF, WO ES GEHT: Steht die Seite davor im Verlauf dieses Tabs, und dazwischen
+     nur Seiten der Bühne (jede, die hier ihre Seite davor gemerkt hat) samt ihrer Schritte,
+     springt Schließen so viele Einträge zurück (`history.go`). Der Browser stellt die Seite
+     dann her, wie sie war – Scrollstelle, offene Bereiche, eingegebener Text. Den Verlauf
+     zeigt die Navigation API (`navigation.entries()`). Vorwärts (`location.assign`, als neuer
+     Eintrag) geht es, wo sie fehlt, die Seite davor nicht im Verlauf steht oder das Ziel die
+     Fassung einer anderen Sprache ist; die Scrollstelle beginnt dann beim Anker. */
   var RETURN = "skr-present-return";
   var closeBtn = document.querySelector("[data-skr-stage-close]");
   var strip = function (url) { return String(url || "").replace(/#.*$/, ""); };
@@ -84,7 +91,26 @@
     return strip(other) + hash;
   }
 
-  function close() { location.assign(away(true)); }
+  /* Wie viele Einträge zurück die Seite davor steht – 0, wenn der Verlauf nicht dorthin führt. */
+  function backSteps() {
+    var target = targets[here];
+    var nav = window.navigation;
+    if (!target || !target.href || away(false) !== target.href) return 0;
+    if (!nav || typeof nav.entries !== "function" || !nav.currentEntry) return 0;
+    var entries = nav.entries(), at = nav.currentEntry.index, goal = strip(target.href);
+    for (var i = at - 1; i >= 0; i--) {
+      var url = strip(entries[i] && entries[i].url);
+      if (url === goal) return at - i;
+      if (!url || !targets[url]) return 0;
+    }
+    return 0;
+  }
+
+  function close() {
+    var steps = backSteps();
+    if (steps) history.go(-steps);
+    else location.assign(away(true));
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener("click", close);
