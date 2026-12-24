@@ -64,7 +64,7 @@
 <script src="../../skriptorium/site.js?v=c9306757" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=2ad15f2d" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=dfbc0a0b" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b4c4354e">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -79,7 +79,7 @@
 <script src="../../extensions/didaktikon/subject.js?v=6a9238b5" defer></script>
 
 
-</head><body class="skr-guide skr-guide--sidebar-empty" data-skr-layout="didaktikon.subject" data-skr-layouts="didaktikon.subject skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+</head><body class="skr-guide" data-skr-layout="didaktikon.subject" data-skr-layouts="didaktikon.subject skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
 <div class="skr-reading-progress" aria-hidden="true"></div>
   <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
   <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
@@ -104,7 +104,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=2ad15f2d"
+     data-index="../../skriptorium/search/de.json?v=dfbc0a0b"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -169,7 +169,28 @@
 </section>
 
   <div class="skr-guide-layout">
-    <main class="skr-guide-main" id="skr-content"><div class="skr-didaktikon-content-after" data-skr-slot="content.after">
+    <main class="skr-guide-main" id="skr-content"><div class="skr-didaktikon-content-before" data-skr-slot="content.before">
+<h2 id="lernziele" aria-labelledby="skr-label-lernziele"><span id="skr-label-lernziele">Lernziele</span><a class="skr-heading-anchor" href="#lernziele" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du kannst begründen, warum eine Listenantwort ein Objekt mit einem Array-Feld sein sollte und kein nacktes Array.</li>
+<li>Du kannst die Grenze benennen, ab der sich eine Suche nicht mehr per <code>GET</code> abbilden lässt, und eine Suche als eigene Ressource entwerfen.</li>
+<li>Du kannst für jede Station einer Aufrufkette benennen, welche Grenze zuerst reißt, wenn eine Listenoperation keine Obergrenze hat – und begründen, warum die Obergrenze Sache des Servers ist und nicht des Aufrufers.</li>
+<li>Du kannst offsetbasierte und cursorbasierte Paginierung unterscheiden, ihnen je einen Anwendungsfall zuordnen und die stabile Sortierung als Voraussetzung beider benennen.</li>
+<li>Du kannst erklären, wie beim Blättern mit Offset Einträge verloren gehen oder doppelt erscheinen, obwohl jede einzelne Anfrage korrekt beantwortet wurde.</li>
+<li>Du kannst die Bestandteile einer Problem-Details-Antwort nach RFC 9457 nennen.</li>
+<li>Du kannst begründen, warum ein einheitliches Fehlerformat für den Aufrufer wichtiger ist als für den Anbieter.</li>
+<li>Du kannst benennen, welche Informationen nicht in eine Fehlerantwort gehören.</li>
+</ul>
+</div>
+</div>
+<p>Vier Gewohnheiten entscheiden, ob eine API das erste Wachstum übersteht: Listenantworten als
+Objekt, Paginierung, ein einheitliches Fehlerformat und komplexe Suchen. Jede lernst Du an dem
+Fall kennen, an dem ihr Fehlen wehtut. In einer Simulation verfolgst Du, was eine Liste ohne
+Obergrenze anrichtet und warum beim Blättern mit Offset Einträge verloren gehen – und wie ein
+Cursor das verhindert. Zum Schluss siehst Du, wie Problem Details nach RFC 9457 Fehler so
+beschreiben, dass ein Aufrufer etwas damit anfangen kann.</p>
+<div class="skr-didaktikon-content-after" data-skr-slot="content.after">
 <h2 id="material" aria-labelledby="skr-label-material"><span id="skr-label-material">Material</span><a class="skr-heading-anchor" href="#material" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <ul>
 <li><a class="skr-doclink skr-doclink--simulation" href="../../rest-apis-grundlagen-und-design/best-practices/simulation.html">Paginierung: Eine Million Zeilen, zwei Arten zu blättern</a></li>
@@ -178,9 +199,9 @@
 
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
-           data-skr-toc-limit="12" open hidden>
+           data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#lernziele">Lernziele</a><a href="#material">Material</a></nav>
   </details>
   <template data-skr-sidebar-cards></template>
 </aside>

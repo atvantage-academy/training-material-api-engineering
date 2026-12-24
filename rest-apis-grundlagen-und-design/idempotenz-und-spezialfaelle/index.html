@@ -64,7 +64,7 @@
 <script src="../../skriptorium/site.js?v=c9306757" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=2ad15f2d" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=dfbc0a0b" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b4c4354e">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -104,7 +104,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=2ad15f2d"
+     data-index="../../skriptorium/search/de.json?v=dfbc0a0b"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -173,13 +173,21 @@
 <h2 id="lernziele" aria-labelledby="skr-label-lernziele"><span id="skr-label-lernziele">Lernziele</span><a class="skr-heading-anchor" href="#lernziele" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
-<li>Du kannst zu einem fachlichen Auftrag mindestens zwei verschiedene API-Varianten entwerfen.</li>
+<li>Du kannst Idempotenz definieren – derselbe Zustand, nicht dieselbe Antwort – und die Definition auf die fünf HTTP-Methoden anwenden.</li>
+<li>Du kannst mindestens zwei Ursachen nennen, aus denen dieselbe Anfrage zweimal beim Server ankommt.</li>
+<li>Du kannst an einer Adresse erkennen, ob eine Operation darauf idempotent sein kann.</li>
+<li>Du kannst zu einem fachlichen Auftrag, der sich nicht als CRUD-Operation lesen lässt, mindestens zwei verschiedene API-Varianten entwerfen.</li>
 <li>Du kannst für jede Variante prüfen, ob ein zweiter identischer Aufruf denselben Zustand hinterlässt.</li>
 <li>Du kannst Deine Wahl mit den Folgen für den Aufrufer begründen, nicht mit Geschmack.</li>
 <li>Du kannst benennen, wer bei Deiner Variante entscheidet, was „der älteste“ ist.</li>
 </ul>
 </div>
 </div>
+<p>Was passiert, wenn dieselbe Anfrage zweimal beim Server ankommt – etwa weil eine Antwort
+unterwegs verloren ging? Die Simulation zeigt Dir den Fall, aus dem sich der Begriff Idempotenz
+ergibt. In der Übung entwirfst Du für einen Auftrag, der sich nicht als einfaches Anlegen,
+Lesen, Ändern oder Löschen lesen lässt, mehrere Varianten und vergleichst, welche eine
+Wiederholung sicher übersteht.</p>
 <div class="skr-didaktikon-content-after" data-skr-slot="content.after">
 <h2 id="material" aria-labelledby="skr-label-material"><span id="skr-label-material">Material</span><a class="skr-heading-anchor" href="#material" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <ul>

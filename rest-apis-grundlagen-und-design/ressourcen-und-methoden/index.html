@@ -64,7 +64,7 @@
 <script src="../../skriptorium/site.js?v=c9306757" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=2ad15f2d" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=dfbc0a0b" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b4c4354e">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -104,7 +104,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=2ad15f2d"
+     data-index="../../skriptorium/search/de.json?v=dfbc0a0b"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -177,11 +177,21 @@
 <li>Du kannst den fünf Methoden GET, POST, PUT, PATCH und DELETE die vier CRUD-Operationen zuordnen und die Stelle benennen, an der die Zuordnung nicht aufgeht.</li>
 <li>Du kannst <strong>Idempotenz</strong> an einem eigenen Beispiel erklären und sie von „sicher“ unterscheiden.</li>
 <li>Du kannst über eine Swagger UI je eine lesende, anlegende, ändernde und löschende Operation ausführen.</li>
-<li>Du kannst zu jeder Antwort den Statuscode ablesen und ihn der Operation zuordnen.</li>
 <li>Du kannst beschreiben, was ein <code>GET</code> auf eine soeben gelöschte Ressource antwortet – und warum.</li>
+<li>Du kannst Listen-, Einzel- und Subressource an der Adresse unterscheiden und zu einem fachlichen Begriff eine Ressourcen-URL nach den gängigen Konventionen formulieren.</li>
+<li>Du kannst Kriterien für eine gute Ressourcen-ID benennen und an einer durchnummerierten Liste erklären, warum ein Index keine ID ist.</li>
+<li>Du kannst für jede Kombination aus Ressourcenart und Methode begründen, ob sie zulässig, sinnvoll, fragwürdig oder verboten ist – und benennen, ob die Unterscheidung Liste/Einzel oder Haupt-/Unterressource die Entscheidung trägt.</li>
+<li>Du kannst die beiden Header benennen, mit denen sich Client und Server auf ein Format einigen, und erklären, warum das Format deshalb nicht in die Adresse gehört.</li>
+<li>Du kannst die fünf Statuscode-Klassen ihrer Bedeutung zuordnen, je einen typischen Vertreter nennen und zu jeder Antwort den Statuscode der Operation zuordnen.</li>
+<li>Du kannst begründen, warum ein Fehler nicht mit Statuscode <code>200</code> gemeldet werden darf.</li>
 </ul>
 </div>
 </div>
+<p>Eine REST-API besteht aus Adressen und Methoden – und nicht jede Methode ergibt auf jeder
+Adresse Sinn. Du erarbeitest selbst, was PUT, PATCH und DELETE tun, und prüfst in einer
+Kreuzeltabelle, welche Kombination aus Ressource und Methode trägt. In der Übung legst Du über
+eine Swagger UI eine Ressource an, änderst und löschst sie und achtest bei jeder Antwort auf
+den Statuscode. Die Methoden-Matrix fasst die Begründungen zum Nachlesen zusammen.</p>
 <div class="skr-didaktikon-content-after" data-skr-slot="content.after">
 <h2 id="material" aria-labelledby="skr-label-material"><span id="skr-label-material">Material</span><a class="skr-heading-anchor" href="#material" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <ul>
